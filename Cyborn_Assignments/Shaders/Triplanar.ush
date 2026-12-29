@@ -1,0 +1,35 @@
+// https://dev.epicgames.com/community/learning/tutorials/55ep/unreal-engine-ue5-triplanar-deep-dive-from-worldalignedtexture-to-high-quality-normals
+// https://forums.unrealengine.com/t/screen-world-and-tri-planar-texture-mapping/87003
+void Triplanar(
+    float3 WorldPos,      
+    float3 WorldNormal,
+    Texture2D AlbedoHeightTex,
+    SamplerState AlbedoHeightTexSampler,
+    Texture2D NormalTex,
+    SamplerState NormalTexSampler,
+    float Tiling,
+    float BlendSharpness,
+    out float3 Albedo,
+    out float Height,
+    out float3 NormalWS)
+{
+	
+	float3 N = normalize(WorldNormal);
+   // step 1 => prepare projection coordinates
+		// 3 sets of UVs -> 1 for each plane
+	float3 scaledPos = WorldPos * Tiling;
+	
+	float3 s = float3(
+	N.x >= 0.0 ? 1.0 : -1.0,
+	N.y >= 0.0 ? 1.0 : -1.0,
+	N.z >= 0.0 ? 1.0 : -1.0
+);
+	float2 uvX = float2(scaledPos.y * s.x, -scaledPos.z);
+	float2 uvY = float2(-scaledPos.x * s.y, -scaledPos.z);
+	float2 uvZ = float2(scaledPos.x, scaledPos.y * s.z);
+	
+   // step 2 => create masks
+	
+	
+  
+}
